@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vigil — Keep Your Mac Awake, Lid Open or Closed</title>
+    <meta
+      name="description"
+      content="Free, open-source macOS menu bar app that keeps your Mac awake, works with the lid closed, and adds a virtual display for remote access over Screen Sharing. An Amphetamine and BetterDisplay alternative in native Swift."
+    />
+    <meta name="author" content="Roland Matuz" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://vigil.rollando.dev/" />
+    <link rel="alternate" type="text/markdown" href="https://vigil.rollando.dev/llms.txt" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/space-grotesk-latin-var.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin-var.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/jetbrains-mono-latin-var.woff2"
+      crossorigin
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vigil" />
+    <meta property="og:title" content="Vigil — Keep Your Mac Awake, Lid Open or Closed" />
+    <meta
+      property="og:description"
+      content="Keep your Mac awake with the lid open or closed, with a built-in virtual display for remote access. Native Swift, free and MIT licensed."
+    />
+    <meta property="og:url" content="https://vigil.rollando.dev/" />
+    <meta property="og:image" content="https://vigil.rollando.dev/logo.png" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Vigil — Keep Your Mac Awake, Lid Open or Closed" />
+    <meta
+      name="twitter:description"
+      content="A free, MIT-licensed Swift menu bar app: keep-awake sessions, closed-lid mode and an automatic virtual display for Screen Sharing."
+    />
+    <meta name="twitter:image" content="https://vigil.rollando.dev/logo.png" />
+
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("vigil.theme");
+          var prefersLight =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme =
+            storedTheme === "light" || storedTheme === "dark"
+              ? storedTheme
+              : prefersLight
+                ? "light"
+                : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+          var storedLang = localStorage.getItem("vigil.lang");
+          if (storedLang === "de" || storedLang === "en") {
+            document.documentElement.lang = storedLang;
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://vigil.rollando.dev/#website",
+            "url": "https://vigil.rollando.dev/",
+            "name": "Vigil",
+            "description": "Free, open-source macOS menu bar app that keeps your Mac awake, works with the lid closed, and has a virtual display for remote access.",
+            "inLanguage": ["en", "de"],
+            "author": { "@id": "https://rollando.ch/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://vigil.rollando.dev/#app",
+            "name": "Vigil",
+            "alternateName": "Vigil for Mac",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS 14.0+",
+            "softwareVersion": "1.0.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "downloadUrl": "https://github.com/duck28/vigil-for-mac/releases/download/v1.0.0/Vigil-1.0.0-mac.dmg",
+            "url": "https://vigil.rollando.dev/",
+            "description": "Native Swift and SwiftUI menu bar app for macOS. It keeps the Mac awake with timed sessions, keeps it awake with the lid closed, and creates a virtual display automatically while the Mac is headless so Screen Sharing has a proper screen. It pauses on battery.",
+            "author": { "@id": "https://rollando.ch/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://rollando.ch/#person",
+            "name": "Roland Matuz",
+            "url": "https://rollando.ch/",
+            "sameAs": [
+              "https://rollando.dev/",
+              "https://rollando.ch/",
+              "https://github.com/duck28"
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

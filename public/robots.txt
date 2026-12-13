@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vigil.rollando.dev/sitemap.xml
+# LLM summary: https://vigil.rollando.dev/llms.txt
+# Full reference: https://vigil.rollando.dev/llms-full.txt
