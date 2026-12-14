@@ -17,7 +17,7 @@ const COPY = {
     power: "Power",
     adapter: "Adapter",
     battery: "Battery",
-    hint: "Virtual display: Automatic, so it only appears when the Mac is closed and headless.",
+    hint: "Vigil 1.0.1 preview. Try Automatic during a session on power with the lid closed and no monitor.",
     keepAwake: "Keep Awake",
     sleepsNormally: "Your Mac sleeps normally",
     indefinitely: "Indefinitely",
@@ -53,7 +53,7 @@ const COPY = {
     power: "Strom",
     adapter: "Netzteil",
     battery: "Akku",
-    hint: "Virtuelles Display: Automatisch, es erscheint also nur, wenn der Mac zugeklappt und kopflos ist.",
+    hint: "Vorschau auf Vigil 1.0.1. Teste Automatisch während einer Sitzung am Netzteil, mit geschlossenem Deckel und ohne Monitor.",
     keepAwake: "Wach halten",
     sleepsNormally: "Dein Mac schläft normal",
     indefinitely: "Unbegrenzt",
@@ -158,8 +158,9 @@ export function VigilShowcase() {
 
   const paused = active && power === "battery";
   const holding = active && !paused;
+  const [displayAutomatic, setDisplayAutomatic] = useState(true);
   const headless = lid === "closed" && monitor === "none";
-  const virtualOn = headless;
+  const virtualOn = displayAutomatic && holding && headless;
 
   const left = endsAt ? (endsAt - (now || endsAt)) / 1000 : 0;
   const progress = endsAt && minutes > 0 ? Math.max(0, Math.min(1, left / (minutes * 60))) : 0;
@@ -279,15 +280,20 @@ export function VigilShowcase() {
                   <span className="vg-tile-sub">{lidSubtitle}</span>
                 </span>
               </button>
-              <div className="vg-card vg-tile">
-                <span className="vg-glyph on">
+              <button
+                type="button"
+                className="vg-card vg-tile"
+                aria-pressed={displayAutomatic}
+                onClick={() => setDisplayAutomatic((enabled) => !enabled)}
+              >
+                <span className={`vg-glyph ${displayAutomatic ? "on" : ""}`}>
                   {virtualOn ? <Monitor size={14} strokeWidth={2.2} /> : <SquareDashed size={14} strokeWidth={2.2} />}
                 </span>
                 <span className="vg-tile-text">
                   <span className="vg-tile-title">{t.virtualDisplay}</span>
-                  <span className="vg-tile-sub">{virtualOn ? "1920×1080" : t.standby}</span>
+                  <span className="vg-tile-sub">{!displayAutomatic ? t.off : virtualOn ? "1920×1080" : t.standby}</span>
                 </span>
-              </div>
+              </button>
             </div>
 
             <div className="vg-card vg-remote">

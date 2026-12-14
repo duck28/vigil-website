@@ -16,7 +16,7 @@ const COPY = {
       {
         Icon: Laptop,
         title: "Closed-Lid Mode",
-        body: "Close the lid and keep working: no external display, keyboard or mouse needed. Normal sleep comes back when the session ends, when Vigil quits, and even after a crash.",
+        body: "Keep working on a plugged-in Mac with the lid closed. In 1.0.1, Vigil verifies it can restore normal sleep before enabling this mode.",
       },
       {
         Icon: Monitor,
@@ -26,12 +26,12 @@ const COPY = {
       {
         Icon: Sparkles,
         title: "Automatic, Never in the Way",
-        body: "Automatic mode connects the virtual display only when the lid is closed and no other display is attached. It disconnects the moment you open the lid or plug in a monitor.",
+        body: "In 1.0.1, Automatic connects during an active session on AC power, with the lid closed and no other display attached.",
       },
       {
         Icon: BatteryCharging,
         title: "Power-Aware",
-        body: "On battery, sessions pause and your Mac sleeps normally, even with the lid shut. They resume when you plug back in.",
+        body: "In 1.0.1, closing the lid on battery always releases Vigil’s keep-awake controls. With the lid open, the On Power Only setting controls whether sessions pause.",
       },
       {
         Icon: RefreshCw,
@@ -54,7 +54,7 @@ const COPY = {
       {
         Icon: Laptop,
         title: "Modus für geschlossenen Deckel",
-        body: "Deckel zu und weiterarbeiten: ohne externen Monitor, Tastatur oder Maus. Der normale Ruhezustand kehrt zurück, wenn die Sitzung endet, Vigil beendet wird und sogar nach einem Absturz.",
+        body: "Arbeite mit geschlossenem Deckel am Netzteil weiter. Ab 1.0.1 prüft Vigil vorab, ob der normale Ruhezustand wiederhergestellt werden kann.",
       },
       {
         Icon: Monitor,
@@ -64,12 +64,12 @@ const COPY = {
       {
         Icon: Sparkles,
         title: "Automatisch, nie im Weg",
-        body: "Der Automatik-Modus verbindet das virtuelle Display nur bei geschlossenem Deckel und ohne anderen Monitor. Er trennt es sofort, wenn du den Deckel öffnest oder einen Monitor ansteckst.",
+        body: "Ab 1.0.1 verbindet die Automatik das virtuelle Display während einer aktiven Sitzung am Netzteil, wenn der Deckel zu ist und kein anderer Monitor angeschlossen ist.",
       },
       {
         Icon: BatteryCharging,
         title: "Stromabhängig",
-        body: "Im Akkubetrieb pausieren Sitzungen und dein Mac schläft normal, auch mit geschlossenem Deckel. Sobald er wieder am Strom hängt, geht es weiter.",
+        body: "Ab 1.0.1 gibt Vigil den Ruhezustand immer frei, wenn du im Akkubetrieb den Deckel schliesst. Bei offenem Deckel bestimmt die Einstellung «Nur am Netzteil», ob die Sitzung pausiert.",
       },
       {
         Icon: RefreshCw,

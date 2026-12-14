@@ -2,12 +2,34 @@ import type { Lang } from "./i18n";
 
 export interface ChangelogRelease {
   version: string;
-  date: string;
+  date: string | null;
   summary: Record<Lang, string>;
   items: Record<Lang, string[]>;
 }
 
 export const RELEASES: ChangelogRelease[] = [
+  {
+    version: "1.0.1",
+    date: null,
+    summary: {
+      en: "Fixes for lid sleep and automatic virtual displays",
+      de: "Korrekturen für Ruhezustand und virtuelles Display",
+    },
+    items: {
+      en: [
+        "Closing the lid on battery releases Vigil’s keep-awake controls and disconnects its virtual display.",
+        "Automatic mode connects the virtual display during an active session on AC power with the lid closed and no other monitor.",
+        "Vigil checks that it can restore normal sleep before enabling closed-lid mode. Install the helper under Settings → Closed Lid.",
+        "Existing Always On preferences switch to Automatic.",
+      ],
+      de: [
+        "Wenn du im Akkubetrieb den Deckel schliesst, gibt Vigil den Ruhezustand frei und trennt das virtuelle Display.",
+        "Der Automatik-Modus verbindet das virtuelle Display während einer aktiven Sitzung am Netzteil, wenn der Deckel zu ist und kein anderer Monitor angeschlossen ist.",
+        "Vigil prüft vorab, ob der normale Ruhezustand wiederhergestellt werden kann. Installiere dazu den Helfer unter Einstellungen → Geschlossener Deckel.",
+        "Die bisherige Einstellung Immer an wechselt zu Automatisch.",
+      ],
+    },
+  },
   {
     version: "1.0.0",
     date: "2026-12-13",

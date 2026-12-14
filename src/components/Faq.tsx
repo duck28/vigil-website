@@ -18,15 +18,15 @@ const COPY = {
       },
       {
         q: "Why does Closed-Lid mode ask for my password?",
-        a: "Keeping a closed MacBook awake means changing pmset disablesleep, which needs root. Install the optional passwordless helper under Settings → Closed Lid to approve it once. The helper only permits pmset -a disablesleep 0/1. It's strongly recommended on laptops, because Vigil can then restore sleep by itself when you unplug with the lid shut.",
+        a: "Keeping a closed MacBook awake means changing pmset disablesleep, which needs root. In 1.0.1, install the passwordless helper under Settings → Closed Lid. The helper only permits pmset -a disablesleep 0/1, so Vigil can restore sleep when you unplug with the lid shut.",
       },
       {
         q: "Why would I want a virtual display?",
-        a: "With the lid closed and no monitor attached, a Mac has no screen for Screen Sharing to show, so remote sessions get a tiny or blank desktop. The virtual display gives them a proper screen. In Automatic mode it only exists while the Mac is headless, so your cursor never wanders onto an invisible monitor at your desk.",
+        a: "With the lid closed and no monitor attached, a Mac has no screen for Screen Sharing to show, so remote sessions get a tiny or blank desktop. The virtual display gives them a proper screen. In 1.0.1, Automatic connects during an active powered session with the lid closed and no other display.",
       },
       {
         q: "What happens on battery?",
-        a: "By default Vigil only keeps the Mac awake on a power adapter. On battery the session pauses, sleep comes back (lid closed included), and the session resumes when you plug back in. You can turn this off in Settings.",
+        a: "In 1.0.1, Vigil allows normal sleep when you close the lid on battery. The On Power Only preference applies to sessions with the lid open.",
       },
       {
         q: "Is it safe to put a closed, awake Mac in a bag?",
@@ -50,7 +50,7 @@ const COPY = {
       },
       {
         q: "Warum fragt der Modus für geschlossenen Deckel nach meinem Passwort?",
-        a: "Um ein zugeklapptes MacBook wach zu halten, muss pmset disablesleep geändert werden, und dafür braucht es Root-Rechte. Installiere den optionalen passwortlosen Helfer unter Einstellungen → Geschlossener Deckel, um das einmalig freizugeben. Der Helfer erlaubt nur pmset -a disablesleep 0/1. Auf Laptops ist er dringend empfohlen, weil Vigil dann den Ruhezustand selbst wiederherstellen kann, wenn du bei geschlossenem Deckel den Strom trennst.",
+        a: "Um ein zugeklapptes MacBook wach zu halten, muss pmset disablesleep geändert werden, und dafür braucht es Root-Rechte. Installiere ab 1.0.1 den passwortlosen Helfer unter Einstellungen → Geschlossener Deckel. Er erlaubt nur pmset -a disablesleep 0/1, damit Vigil beim Trennen des Netzteils den Ruhezustand wieder freigeben kann.",
       },
       {
         q: "Wozu brauche ich ein virtuelles Display?",
@@ -58,7 +58,7 @@ const COPY = {
       },
       {
         q: "Was passiert im Akkubetrieb?",
-        a: "Standardmässig hält Vigil den Mac nur am Netzteil wach. Im Akkubetrieb pausiert die Sitzung, der Ruhezustand kehrt zurück (auch bei geschlossenem Deckel), und die Sitzung geht weiter, sobald du wieder einsteckst. Das lässt sich in den Einstellungen abschalten.",
+        a: "Ab 1.0.1 erlaubt Vigil den normalen Ruhezustand, wenn du im Akkubetrieb den Deckel schliesst. Die Einstellung «Nur am Netzteil» gilt für Sitzungen bei offenem Deckel.",
       },
       {
         q: "Kann ich einen zugeklappten, wachen Mac in die Tasche stecken?",
