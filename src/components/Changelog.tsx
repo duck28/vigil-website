@@ -7,14 +7,12 @@ const COPY = {
     eyebrow: "Changelog",
     heading: "Release history.",
     headingMuted: "Built in the open.",
-    upcoming: "Upcoming",
   },
   de: {
     index: "05",
     eyebrow: "Changelog",
     heading: "Versionshistorie.",
     headingMuted: "Offen entwickelt.",
-    upcoming: "In Vorbereitung",
   },
 };
 
@@ -40,7 +38,7 @@ export function Changelog() {
             <article key={rel.version} className="changelog-row">
               <div className="changelog-meta">
                 <div className="changelog-ver mono">v{rel.version}</div>
-                <div className="index-num">{rel.date ?? c.upcoming}</div>
+                <div className="index-num">{rel.date}</div>
               </div>
               <div className="changelog-content">
                 <h3 className="cell-title">{rel.summary[lang]}</h3>

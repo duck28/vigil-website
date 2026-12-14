@@ -2,7 +2,7 @@ import type { Lang } from "./i18n";
 
 export interface ChangelogRelease {
   version: string;
-  date: string | null;
+  date: string;
   summary: Record<Lang, string>;
   items: Record<Lang, string[]>;
 }
@@ -10,7 +10,7 @@ export interface ChangelogRelease {
 export const RELEASES: ChangelogRelease[] = [
   {
     version: "1.0.1",
-    date: null,
+    date: "2026-12-14",
     summary: {
       en: "Fixes for lid sleep and automatic virtual displays",
       de: "Korrekturen für Ruhezustand und virtuelles Display",

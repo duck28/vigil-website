@@ -27,7 +27,7 @@ export function generateMarkdown() {
 
   const changelogMd = RELEASES.map(
     (rel) =>
-      `### v${rel.version} (${rel.date ?? "upcoming"}) — ${rel.summary.en}\n\n${rel.items.en.map((i) => `- ${i}`).join("\n")}`,
+      `### v${rel.version} (${rel.date}) — ${rel.summary.en}\n\n${rel.items.en.map((i) => `- ${i}`).join("\n")}`,
   ).join("\n\n");
 
   const indexMd = `# Vigil ${APP_VERSION}

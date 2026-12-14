@@ -1,6 +1,6 @@
 import type { Lang } from "./i18n";
 
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.0.1";
 export const APP_RELEASE_SERIES = "1.0";
 export const SITE_URL = "https://vigil.rollando.dev";
 export const SUPPORT_URL = "https://buymeacoffee.com/rollando";
