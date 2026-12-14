@@ -9,6 +9,24 @@ export interface ChangelogRelease {
 
 export const RELEASES: ChangelogRelease[] = [
   {
+    version: "1.0.2",
+    date: "2026-12-14",
+    summary: {
+      en: "Built-in display turns off in clamshell mode",
+      de: "Das eingebaute Display schaltet sich bei geschlossenem Deckel aus",
+    },
+    items: {
+      en: [
+        "Vigil waits until the virtual display is ready before disconnecting the built-in panel.",
+        "Vigil restores the built-in display configuration when the lid opens, power is unplugged, the session ends, or the virtual display disconnects.",
+      ],
+      de: [
+        "Vigil schaltet das eingebaute Display aus, sobald das virtuelle Display bereit ist.",
+        "Vigil stellt die Einstellungen des eingebauten Displays wieder her, wenn du den Deckel öffnest, das Netzteil trennst, die Sitzung beendest oder das virtuelle Display getrennt wird.",
+      ],
+    },
+  },
+  {
     version: "1.0.1",
     date: "2026-12-14",
     summary: {

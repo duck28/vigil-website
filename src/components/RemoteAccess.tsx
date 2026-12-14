@@ -7,7 +7,7 @@ const COPY = {
     heading: "Close the lid.",
     headingMuted: "Keep working on it.",
     lead: "Vigil keeps a closed MacBook awake and gives Screen Sharing a proper screen to draw, so your Mac works as a quiet home server you can reach from your iPad, another Mac or anywhere over a VPN.",
-    setupTitle: "Setup in 1.0.1",
+    setupTitle: "Setup",
     steps: [
       { label: "Turn on Screen Sharing (and Remote Login for SSH)", keys: ["System Settings", "Sharing"] },
       { label: "Install the helper, plug in power, and start a session", keys: ["Vigil Settings", "Closed Lid"] },
@@ -18,7 +18,7 @@ const COPY = {
     rules: [
       { label: "Lid open", keys: ["No virtual display"] },
       { label: "Lid closed, monitor attached", keys: ["No virtual display"] },
-      { label: "Active session on power, lid closed, no monitor", keys: ["Virtual display on"] },
+      { label: "Active session on power, lid closed, no monitor", keys: ["Virtual display only"] },
       { label: "Monitor plugged back in", keys: ["Removed at once"] },
       { label: "Unplugged with the lid closed", keys: ["Normal sleep"] },
       { label: "Plugged back in", keys: ["Session resumes"] },
@@ -30,7 +30,7 @@ const COPY = {
     heading: "Deckel zu.",
     headingMuted: "Trotzdem weiterarbeiten.",
     lead: "Vigil hält ein zugeklapptes MacBook wach und gibt der Bildschirmfreigabe einen richtigen Bildschirm. So wird dein Mac zum leisen Heimserver, den du vom iPad, von einem anderen Mac oder über ein VPN von überall erreichst.",
-    setupTitle: "Einrichtung ab 1.0.1",
+    setupTitle: "Einrichtung",
     steps: [
       { label: "Bildschirmfreigabe einschalten (und Entfernte Anmeldung für SSH)", keys: ["Systemeinstellungen", "Freigaben"] },
       { label: "Helfer installieren, Netzteil anschliessen und Sitzung starten", keys: ["Vigil-Einstellungen", "Geschlossener Deckel"] },
@@ -41,7 +41,7 @@ const COPY = {
     rules: [
       { label: "Deckel offen", keys: ["Kein virtuelles Display"] },
       { label: "Deckel zu, Monitor angeschlossen", keys: ["Kein virtuelles Display"] },
-      { label: "Aktive Sitzung am Netzteil, Deckel zu, kein Monitor", keys: ["Virtuelles Display an"] },
+      { label: "Aktive Sitzung am Netzteil, Deckel zu, kein Monitor", keys: ["Nur virtuelles Display"] },
       { label: "Monitor wieder angesteckt", keys: ["Sofort entfernt"] },
       { label: "Netzteil bei geschlossenem Deckel getrennt", keys: ["Normaler Ruhezustand"] },
       { label: "Wieder eingesteckt", keys: ["Sitzung läuft weiter"] },
