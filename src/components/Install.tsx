@@ -31,8 +31,8 @@ const COPY = {
       },
       {
         num: "03",
-        title: "Set up Closed-Lid mode",
-        body: "If you plan to close the lid, install the passwordless helper under Settings → Closed Lid. Then Vigil can switch sleep on and off without asking every time.",
+        title: "Set up Headless mode",
+        body: "To use your Mac with the lid closed, install the passwordless helper under Settings → Headless and turn on Headless mode. Then Vigil can switch lid sleep on and off without asking every time.",
       },
     ],
     releaseNotes: "GitHub Release",
@@ -66,8 +66,8 @@ const COPY = {
       },
       {
         num: "03",
-        title: "Modus für geschlossenen Deckel einrichten",
-        body: "Wenn du den Deckel zuklappen willst, installiere den passwortlosen Helfer unter Einstellungen → Geschlossener Deckel. Dann kann Vigil den Ruhezustand ein- und ausschalten, ohne jedes Mal zu fragen.",
+        title: "Headless-Modus einrichten",
+        body: "Willst du den Mac mit zugeklapptem Deckel nutzen, installiere den passwortlosen Helfer unter Einstellungen → Headless und schalte den Headless-Modus ein. Dann kann Vigil den Ruhezustand beim Zuklappen ein- und ausschalten, ohne jedes Mal zu fragen.",
       },
     ],
     releaseNotes: "GitHub Release",

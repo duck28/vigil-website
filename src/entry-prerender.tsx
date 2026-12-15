@@ -44,19 +44,18 @@ Vigil is built in Swift and SwiftUI for macOS 14+ as a universal binary for Appl
 
 ## Core Features
 
-1. **Keep Awake sessions**: run indefinitely or for 5 min to 24 h, with a live countdown. Optionally let the display sleep while the Mac stays on.
-2. **Closed-Lid mode**: keeps a MacBook awake with the lid closed and no external display (via \`pmset disablesleep\`). Normal sleep comes back when the session ends, when Vigil quits, or after a crash. Closed-lid sessions require a passwordless helper that only permits \`pmset -a disablesleep 0/1\`.
-3. **Virtual display**: a CGVirtualDisplay software monitor (1280×800 to 4K, optional HiDPI, 30/60 Hz). **Automatic** mode connects it during an active session on AC power, with the lid closed and no other display. Vigil turns off the built-in panel once the virtual display is ready and restores its configuration when the virtual display disconnects.
-4. **Power-aware**: Vigil allows normal sleep when the lid closes on battery. The On Power Only preference controls open-lid sessions.
+1. **Keep Awake sessions**: run indefinitely or for 5 min to 24 h, with a live countdown. The display stays on while the lid is open; optionally let it sleep.
+2. **Headless mode**: turns a plugged-in MacBook into an always-on desktop, with or without a session. It keeps the Mac awake with the lid closed (via \`pmset disablesleep\`). With it off, closing the lid sleeps the Mac. Normal sleep comes back when you unplug, turn the mode off, quit Vigil, or after a crash. It requires a passwordless helper that only permits \`pmset -a disablesleep 0/1\`.
+3. **Virtual display**: a CGVirtualDisplay software monitor (1280×800 to 4K, optional HiDPI, 30/60 Hz). In headless mode it connects only when no built-in or external display is left. Vigil turns off the built-in panel once the virtual display is ready and restores it when the lid opens or a monitor connects.
+4. **Power-aware**: on battery, headless mode is inactive and closing the lid always sleeps the Mac. Open-lid sessions keep running on battery and end at a low-battery threshold.
 5. **Remote Access panel**: Screen Sharing and SSH status, plus a \`vnc://\` address you can copy.
 6. **Native & updated**: Control Center-style UI in Light/Dark mode, Launch at Login, and optional update checks against GitHub Releases.
 
 ## Remote access with the lid closed
 
 1. Turn on Screen Sharing (and Remote Login for SSH) in System Settings → General → Sharing.
-2. In Vigil, install the helper under Settings → Closed Lid, connect the power adapter and start a session.
-3. Set Virtual Display to Automatic.
-4. Close the lid and connect with \`vnc://your-mac.local\` (from outside your network, use a VPN such as Tailscale).
+2. In Vigil, install the helper under Settings → Headless, connect the power adapter and turn on Headless mode.
+3. Close the lid and connect with \`vnc://your-mac.local\` (from outside your network, use a VPN such as Tailscale).
 
 ## Changelog
 

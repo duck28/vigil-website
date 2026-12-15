@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Apple, ChevronRight, Coffee, Copy, Ellipsis, Laptop, Monitor, Power, Settings, SquareDashed } from "lucide-react";
+import { Apple, ChevronRight, Coffee, Copy, Ellipsis, Laptop, Monitor, Power, Settings } from "lucide-react";
 import { useLanguage } from "../i18n";
 
 const QUICK = [0, 30, 60, 120, 240];
@@ -17,22 +17,21 @@ const COPY = {
     power: "Power",
     adapter: "Adapter",
     battery: "Battery",
-    hint: "Try Automatic during a session on power with the lid closed and no monitor.",
+    hint: "Turn on Headless Mode, close the lid and set the monitor to None.",
     keepAwake: "Keep Awake",
     sleepsNormally: "Your Mac sleeps normally",
     indefinitely: "Indefinitely",
     remaining: "remaining",
-    paused: "Paused on battery · resumes on power",
+    lidSleeps: "Lid closed · your Mac sleeps",
     awake: "Awake",
     idle: "Idle",
-    pausedPill: "Paused",
-    closedLid: "Closed Lid",
-    off: "Off",
-    lidCanClose: "Lid can close",
-    withSessions: "With sessions",
-    pausedShort: "Paused on battery",
-    virtualDisplay: "Virtual Display",
-    standby: "Auto · standby",
+    headlessPill: "Headless",
+    headlessMode: "Headless Mode",
+    headlessOff: "Off · closing the lid sleeps",
+    headlessReady: "Ready · lid can close",
+    headlessBattery: "Inactive on battery",
+    headlessExternal: "Lid closed · external display",
+    virtualDisplay: "Virtual display",
     remote: "Remote Access",
     sharing: "Sharing",
     screenSharing: "Screen Sharing",
@@ -53,22 +52,21 @@ const COPY = {
     power: "Strom",
     adapter: "Netzteil",
     battery: "Akku",
-    hint: "Teste Automatisch während einer Sitzung am Netzteil, mit geschlossenem Deckel und ohne Monitor.",
+    hint: "Schalte den Headless-Modus ein, klappe den Deckel zu und stelle den Monitor auf Keiner.",
     keepAwake: "Wach halten",
     sleepsNormally: "Dein Mac schläft normal",
     indefinitely: "Unbegrenzt",
     remaining: "verbleibend",
-    paused: "Pausiert im Akkubetrieb · geht am Strom weiter",
+    lidSleeps: "Deckel zu · dein Mac schläft",
     awake: "Wach",
     idle: "Inaktiv",
-    pausedPill: "Pausiert",
-    closedLid: "Deckel zu",
-    off: "Aus",
-    lidCanClose: "Deckel darf zu",
-    withSessions: "Mit Sitzungen",
-    pausedShort: "Pausiert (Akku)",
+    headlessPill: "Headless",
+    headlessMode: "Headless-Modus",
+    headlessOff: "Aus · Deckel zu heisst Ruhezustand",
+    headlessReady: "Bereit · Deckel darf zu",
+    headlessBattery: "Im Akkubetrieb inaktiv",
+    headlessExternal: "Deckel zu · externer Monitor",
     virtualDisplay: "Virtuelles Display",
-    standby: "Auto · Bereitschaft",
     remote: "Fernzugriff",
     sharing: "Freigaben",
     screenSharing: "Bildschirmfreigabe",
@@ -133,7 +131,7 @@ export function VigilShowcase() {
   const [minutes, setMinutes] = useState(60);
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [now, setNow] = useState(0);
-  const [closedLid, setClosedLid] = useState(true);
+  const [headlessOn, setHeadlessOn] = useState(true);
   const [lid, setLid] = useState<"open" | "closed">("open");
   const [monitor, setMonitor] = useState<"attached" | "none">("attached");
   const [power, setPower] = useState<"adapter" | "battery">("adapter");
@@ -156,20 +154,29 @@ export function VigilShowcase() {
     setEndsAt(m > 0 ? Date.now() + m * 60 * 1000 : null);
   };
 
-  const paused = active && power === "battery";
-  const holding = active && !paused;
-  const [displayAutomatic, setDisplayAutomatic] = useState(true);
-  const headless = lid === "closed" && monitor === "none";
-  const virtualOn = displayAutomatic && holding && headless;
+  // Headless mode works on power without a session; a session only keeps an open Mac awake.
+  const lidClosed = lid === "closed";
+  const headlessArmed = headlessOn && power === "adapter";
+  const lidSleeps = lidClosed && !headlessArmed;
+  const virtualOn = headlessArmed && lidClosed && monitor === "none";
+  const holding = (active && !lidClosed) || headlessArmed;
 
   const left = endsAt ? (endsAt - (now || endsAt)) / 1000 : 0;
   const progress = endsAt && minutes > 0 ? Math.max(0, Math.min(1, left / (minutes * 60))) : 0;
 
   let status = t.sleepsNormally;
-  if (paused) status = t.paused;
+  if (active && lidSleeps) status = t.lidSleeps;
   else if (active) status = minutes === 0 || !endsAt ? t.indefinitely : `${clock(left)} ${t.remaining}`;
 
-  const lidSubtitle = !closedLid ? t.off : paused ? t.pausedShort : holding ? t.lidCanClose : t.withSessions;
+  const headlessSubtitle = !headlessOn
+    ? t.headlessOff
+    : !headlessArmed
+      ? t.headlessBattery
+      : virtualOn
+        ? `${t.virtualDisplay} · 1920×1080`
+        : lidClosed
+          ? t.headlessExternal
+          : t.headlessReady;
 
   return (
     <div className="vigil-preview" role="group" aria-label={t.aria}>
@@ -228,8 +235,8 @@ export function VigilShowcase() {
               <img src="/vigil-icon.png" alt="" width={22} height={22} className="vg-mark" />
               <span className="vg-title">Vigil</span>
               <span className="vg-pill">
-                <span className={`vg-dot ${active ? (paused ? "orange" : "green") : ""}`} />
-                {paused ? t.pausedPill : active ? t.awake : t.idle}
+                <span className={`vg-dot ${holding ? "green" : ""}`} />
+                {active && !lidSleeps ? t.awake : headlessArmed ? t.headlessPill : t.idle}
               </span>
             </div>
 
@@ -237,7 +244,7 @@ export function VigilShowcase() {
               <div className="vg-session-top">
                 <button
                   type="button"
-                  className={`vg-power ${active ? "on" : ""} ${paused ? "paused" : ""}`}
+                  className={`vg-power ${active ? "on" : ""}`}
                   onClick={() => (active ? setActive(false) : start(minutes))}
                   aria-label={t.keepAwake}
                 >
@@ -248,7 +255,7 @@ export function VigilShowcase() {
                   <div className="vg-sub">{status}</div>
                   {active && endsAt && minutes > 0 && (
                     <div className="vg-bar">
-                      <span style={{ width: `${progress * 100}%` }} className={paused ? "paused" : ""} />
+                      <span style={{ width: `${progress * 100}%` }} />
                     </div>
                   )}
                 </div>
@@ -270,28 +277,19 @@ export function VigilShowcase() {
               </div>
             </div>
 
-            <div className="vg-tiles">
-              <button type="button" className="vg-card vg-tile" onClick={() => setClosedLid((v) => !v)}>
-                <span className={`vg-glyph ${closedLid ? "on" : ""}`}>
-                  <Laptop size={14} strokeWidth={2.2} />
-                </span>
-                <span className="vg-tile-text">
-                  <span className="vg-tile-title">{t.closedLid}</span>
-                  <span className="vg-tile-sub">{lidSubtitle}</span>
-                </span>
-              </button>
+            <div className="vg-tiles" style={{ gridTemplateColumns: "1fr" }}>
               <button
                 type="button"
                 className="vg-card vg-tile"
-                aria-pressed={displayAutomatic}
-                onClick={() => setDisplayAutomatic((enabled) => !enabled)}
+                aria-pressed={headlessOn}
+                onClick={() => setHeadlessOn((enabled) => !enabled)}
               >
-                <span className={`vg-glyph ${displayAutomatic ? "on" : ""}`}>
-                  {virtualOn ? <Monitor size={14} strokeWidth={2.2} /> : <SquareDashed size={14} strokeWidth={2.2} />}
+                <span className={`vg-glyph ${headlessOn ? "on" : ""}`}>
+                  {virtualOn ? <Monitor size={14} strokeWidth={2.2} /> : <Laptop size={14} strokeWidth={2.2} />}
                 </span>
                 <span className="vg-tile-text">
-                  <span className="vg-tile-title">{t.virtualDisplay}</span>
-                  <span className="vg-tile-sub">{!displayAutomatic ? t.off : virtualOn ? "1920×1080" : t.standby}</span>
+                  <span className="vg-tile-title">{t.headlessMode}</span>
+                  <span className="vg-tile-sub">{headlessSubtitle}</span>
                 </span>
               </button>
             </div>

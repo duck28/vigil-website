@@ -9,6 +9,28 @@ export interface ChangelogRelease {
 
 export const RELEASES: ChangelogRelease[] = [
   {
+    version: "1.0.3",
+    date: "2026-12-15",
+    summary: {
+      en: "Headless mode turns a plugged-in MacBook into an always-on desktop",
+      de: "Der Headless-Modus macht aus einem MacBook am Netzteil einen Desktop, der immer läuft",
+    },
+    items: {
+      en: [
+        "Headless mode replaces the separate Closed-Lid and Virtual Display settings. On power, the Mac stays awake with the lid closed, no session needed.",
+        "The virtual display connects only when no built-in or external display is left. With headless mode off, closing the lid puts the Mac to sleep.",
+        "Keep Awake sessions keep the display on while the lid is open, also on battery, and end at the low-battery threshold.",
+        "Launch at Login repairs itself when Vigil moves, so logins no longer start an outdated copy.",
+      ],
+      de: [
+        "Der Headless-Modus ersetzt die getrennten Einstellungen für geschlossenen Deckel und virtuelles Display. Am Netzteil bleibt der Mac mit zugeklapptem Deckel wach, ganz ohne Sitzung.",
+        "Das virtuelle Display verbindet sich nur, wenn kein eingebautes oder externes Display mehr da ist. Ist der Headless-Modus aus, schläft der Mac beim Zuklappen.",
+        "Wach-Sitzungen halten den Bildschirm bei offenem Deckel an, auch im Akkubetrieb, und enden beim eingestellten Akkustand.",
+        "Der Start bei der Anmeldung repariert sich selbst, wenn Vigil verschoben wird. So startet beim Anmelden keine veraltete Kopie mehr.",
+      ],
+    },
+  },
+  {
     version: "1.0.2",
     date: "2026-12-14",
     summary: {

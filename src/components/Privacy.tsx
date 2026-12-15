@@ -17,7 +17,7 @@ const COPY = {
       },
       {
         label: "A narrowly scoped root helper",
-        detail: "Closed-Lid mode changes pmset disablesleep with your administrator approval. The optional sudoers rule permits only pmset -a disablesleep 0 or 1, it's checked with visudo before it's installed, and you can remove it with one click.",
+        detail: "Headless mode changes pmset disablesleep with your administrator approval. The optional sudoers rule permits only pmset -a disablesleep 0 or 1, it's checked with visudo before it's installed, and you can remove it with one click.",
       },
       {
         label: "Virtual display from CoreGraphics",
@@ -43,7 +43,7 @@ const COPY = {
       },
       {
         label: "Eng begrenzter Root-Helfer",
-        detail: "Der Modus für geschlossenen Deckel ändert pmset disablesleep mit deiner Administrator-Freigabe. Die optionale sudoers-Regel erlaubt nur pmset -a disablesleep 0 oder 1, wird vor der Installation mit visudo geprüft und lässt sich mit einem Klick entfernen.",
+        detail: "Der Headless-Modus ändert pmset disablesleep mit deiner Administrator-Freigabe. Die optionale sudoers-Regel erlaubt nur pmset -a disablesleep 0 oder 1, wird vor der Installation mit visudo geprüft und lässt sich mit einem Klick entfernen.",
       },
       {
         label: "Virtuelles Display aus CoreGraphics",

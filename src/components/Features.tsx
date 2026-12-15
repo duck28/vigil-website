@@ -11,27 +11,27 @@ const COPY = {
       {
         Icon: Coffee,
         title: "Keep Awake Sessions",
-        body: "Start a session indefinitely or for 5 minutes to 24 hours, with a live countdown. You can let the display sleep while the Mac itself stays on.",
+        body: "Start a session indefinitely or for 5 minutes to 24 hours, with a live countdown. The display stays on while the lid is open, on power or on battery.",
       },
       {
         Icon: Laptop,
-        title: "Closed-Lid Mode",
-        body: "Keep working on a plugged-in Mac with the lid closed. Vigil verifies it can restore normal sleep before enabling this mode.",
+        title: "Headless Mode",
+        body: "Turn a plugged-in MacBook into an always-on desktop. With the lid closed it stays awake, no session needed. Turn it off and closing the lid puts the Mac to sleep as usual.",
       },
       {
         Icon: Monitor,
         title: "Built-in Virtual Display",
-        body: "A real software monitor from 1280×800 up to 4K, with optional HiDPI at 30 or 60 Hz. It gives Screen Sharing a proper screen when the Mac is closed.",
+        body: "A real software monitor from 1280×800 up to 4K, with optional HiDPI at 30 or 60 Hz. It gives Screen Sharing a proper screen on a closed Mac.",
       },
       {
         Icon: Sparkles,
-        title: "Automatic, Never in the Way",
-        body: "Automatic connects during an active session on AC power, with the lid closed and no other display attached. Once the virtual display is ready, Vigil turns off the built-in panel.",
+        title: "Only When No Display Is Left",
+        body: "In headless mode, the virtual display connects only when neither the built-in panel nor an external monitor is available. Vigil then turns the built-in panel off and brings it back when you open the lid.",
       },
       {
         Icon: BatteryCharging,
         title: "Power-Aware",
-        body: "Closing the lid on battery always releases Vigil’s keep-awake controls. With the lid open, the On Power Only setting controls whether sessions pause.",
+        body: "On battery, headless mode is inactive and closing the lid always sleeps the Mac. Open-lid sessions keep running and end at a low-battery threshold you choose.",
       },
       {
         Icon: RefreshCw,
@@ -49,27 +49,27 @@ const COPY = {
       {
         Icon: Coffee,
         title: "Wach-Sitzungen",
-        body: "Starte eine Sitzung unbegrenzt oder für 5 Minuten bis 24 Stunden, mit Live-Countdown. Auf Wunsch darf der Bildschirm ausgehen, während der Mac wach bleibt.",
+        body: "Starte eine Sitzung unbegrenzt oder für 5 Minuten bis 24 Stunden, mit Live-Countdown. Bei offenem Deckel bleibt der Bildschirm an, am Netzteil wie im Akkubetrieb.",
       },
       {
         Icon: Laptop,
-        title: "Modus für geschlossenen Deckel",
-        body: "Arbeite mit geschlossenem Deckel am Netzteil weiter. Vigil prüft vorab, ob der normale Ruhezustand wiederhergestellt werden kann.",
+        title: "Headless-Modus",
+        body: "Mach aus einem MacBook am Netzteil einen Desktop, der immer läuft. Mit zugeklapptem Deckel bleibt er wach, ganz ohne Sitzung. Ist der Modus aus, schläft der Mac wie gewohnt, wenn du den Deckel schliesst.",
       },
       {
         Icon: Monitor,
         title: "Integriertes virtuelles Display",
-        body: "Ein echter Software-Monitor von 1280×800 bis 4K, optional mit HiDPI bei 30 oder 60 Hz. Er gibt der Bildschirmfreigabe einen richtigen Bildschirm, wenn der Mac zugeklappt ist.",
+        body: "Ein echter Software-Monitor von 1280×800 bis 4K, optional mit HiDPI bei 30 oder 60 Hz. Er gibt der Bildschirmfreigabe auf einem zugeklappten Mac einen richtigen Bildschirm.",
       },
       {
         Icon: Sparkles,
-        title: "Automatisch, nie im Weg",
-        body: "Die Automatik verbindet das virtuelle Display während einer aktiven Sitzung am Netzteil, wenn der Deckel zu ist und kein anderer Monitor angeschlossen ist. Sobald es bereit ist, schaltet Vigil das eingebaute Display aus.",
+        title: "Nur, wenn kein Display mehr da ist",
+        body: "Im Headless-Modus verbindet sich das virtuelle Display erst, wenn weder das eingebaute noch ein externes Display verfügbar ist. Dann schaltet Vigil das eingebaute Display aus und holt es zurück, sobald du den Deckel öffnest.",
       },
       {
         Icon: BatteryCharging,
         title: "Stromabhängig",
-        body: "Vigil gibt den Ruhezustand immer frei, wenn du im Akkubetrieb den Deckel schliesst. Bei offenem Deckel bestimmt die Einstellung «Nur am Netzteil», ob die Sitzung pausiert.",
+        body: "Im Akkubetrieb ist der Headless-Modus inaktiv, und der Mac schläft immer, wenn du den Deckel schliesst. Sitzungen bei offenem Deckel laufen weiter und enden bei einem Akkustand, den du wählst.",
       },
       {
         Icon: RefreshCw,
