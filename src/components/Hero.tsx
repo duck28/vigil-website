@@ -1,5 +1,6 @@
 import { HeroField } from "./HeroField";
-import { ArrowRight, Download, Github } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
+import { Github } from "./BrandIcons";
 import {
   APP_RELEASE_SERIES,
   DOWNLOAD_URL,
