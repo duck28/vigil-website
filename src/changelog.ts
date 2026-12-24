@@ -9,6 +9,30 @@ export interface ChangelogRelease {
 
 export const RELEASES: ChangelogRelease[] = [
   {
+    version: "1.1.0",
+    date: "2026-12-24",
+    summary: {
+      en: "Charge limit and battery management",
+      de: "Ladelimit und Akkuverwaltung",
+    },
+    items: {
+      en: [
+        "Charge limit from 50 to 100%. macOS enforces it, so it also holds during sleep. 80% and up needs macOS 26.4 or later; lower limits need macOS 27 and the new battery helper.",
+        "Charge to 100% once: the limit returns when you unplug, or after 24 hours.",
+        "Discharge to the limit while plugged in, and heat protection that pauses charging when the battery is warm. Both need the battery helper; heat protection also needs macOS 27.",
+        "The panel shows battery health, cycles, temperature and power.",
+        "Vigil restores your previous macOS charging settings when you quit it or turn the limit off. The limit is off by default.",
+      ],
+      de: [
+        "Ladelimit von 50 bis 100 %. macOS setzt es selbst durch, darum gilt es auch im Ruhezustand. Ab 80 % braucht es macOS 26.4 oder neuer, darunter macOS 27 und den neuen Akku-Helfer.",
+        "Einmal auf 100 % laden: Das Limit gilt wieder, sobald du das Netzteil trennst, spätestens nach 24 Stunden.",
+        "Am Netzteil bis zum Limit entladen, dazu ein Hitzeschutz, der das Laden bei warmem Akku pausiert. Beides braucht den Akku-Helfer, der Hitzeschutz zusätzlich macOS 27.",
+        "Das Panel zeigt Zustand, Ladezyklen, Temperatur und Leistung des Akkus.",
+        "Vigil stellt deine bisherigen Ladeeinstellungen von macOS wieder her, wenn du die App beendest oder das Limit ausschaltest. Das Limit ist standardmässig aus.",
+      ],
+    },
+  },
+  {
     version: "1.0.3",
     date: "2026-12-15",
     summary: {

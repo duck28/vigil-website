@@ -1,4 +1,4 @@
-import { BatteryCharging, Coffee, Laptop, Monitor, RefreshCw, Sparkles } from "lucide-react";
+import { BatteryCharging, BatteryMedium, Coffee, Laptop, Monitor, RefreshCw, Sparkles, Thermometer, Zap } from "lucide-react";
 import { useCopy } from "../i18n";
 
 const COPY = {
@@ -32,6 +32,21 @@ const COPY = {
         Icon: BatteryCharging,
         title: "Power-Aware",
         body: "On battery, headless mode is inactive and closing the lid always sleeps the Mac. Open-lid sessions keep running and end at a low-battery threshold you choose.",
+      },
+      {
+        Icon: BatteryMedium,
+        title: "Charge Limit",
+        body: "Stop charging at 50 to 100% to slow battery aging on a Mac that stays plugged in. macOS enforces the limit, so it also holds during sleep.",
+      },
+      {
+        Icon: Zap,
+        title: "Full When You Need It",
+        body: "Charge to 100% once before a trip, and the limit returns after you unplug. Or run a plugged-in Mac from its battery until it's down to the limit.",
+      },
+      {
+        Icon: Thermometer,
+        title: "Heat Protection & Battery Facts",
+        body: "Pause charging when the battery gets warm, at a temperature you choose. The panel shows health, cycles, temperature and power.",
       },
       {
         Icon: RefreshCw,
@@ -70,6 +85,21 @@ const COPY = {
         Icon: BatteryCharging,
         title: "Stromabhängig",
         body: "Im Akkubetrieb ist der Headless-Modus inaktiv, und der Mac schläft immer, wenn du den Deckel schliesst. Sitzungen bei offenem Deckel laufen weiter und enden bei einem Akkustand, den du wählst.",
+      },
+      {
+        Icon: BatteryMedium,
+        title: "Ladelimit",
+        body: "Beende das Laden bei 50 bis 100 % und bremse so die Alterung des Akkus, wenn der Mac meist am Netzteil hängt. macOS setzt das Limit selbst durch, also auch im Ruhezustand.",
+      },
+      {
+        Icon: Zap,
+        title: "Voll, wenn du es brauchst",
+        body: "Lade vor einer Reise einmal auf 100 %, danach gilt das Limit wieder, sobald du das Netzteil trennst. Oder lass den Mac am Netzteil vom Akku laufen, bis er beim Limit ist.",
+      },
+      {
+        Icon: Thermometer,
+        title: "Hitzeschutz & Akkudaten",
+        body: "Pausiere das Laden, wenn der Akku warm wird. Die Temperatur bestimmst du. Das Panel zeigt Zustand, Ladezyklen, Temperatur und Leistung.",
       },
       {
         Icon: RefreshCw,

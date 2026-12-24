@@ -7,7 +7,7 @@ const COPY = {
   en: {
     license: `© ${new Date().getFullYear()} Roland Matuz · MIT License · v${APP_VERSION}`,
     disclaimer:
-      "macOS and Apple Silicon are trademarks of Apple Inc. Amphetamine and BetterDisplay are named only to compare features. Vigil is an independent open-source project.",
+      "macOS and Apple Silicon are trademarks of Apple Inc. Amphetamine, BetterDisplay and AlDente are named only to compare features. Vigil is an independent open-source project.",
     repo: "vigil-for-mac",
     releases: "Releases",
     llms: "llms.txt",
@@ -17,7 +17,7 @@ const COPY = {
   de: {
     license: `© ${new Date().getFullYear()} Roland Matuz · MIT-Lizenz · v${APP_VERSION}`,
     disclaimer:
-      "macOS und Apple Silicon sind Marken von Apple Inc. Amphetamine und BetterDisplay werden nur zum Vergleich der Funktionen genannt. Vigil ist ein unabhängiges Open-Source-Projekt.",
+      "macOS und Apple Silicon sind Marken von Apple Inc. Amphetamine, BetterDisplay und AlDente werden nur zum Vergleich der Funktionen genannt. Vigil ist ein unabhängiges Open-Source-Projekt.",
     repo: "vigil-for-mac",
     releases: "Releases",
     llms: "llms.txt",

@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { Apple, ChevronRight, Coffee, Copy, Ellipsis, Laptop, Monitor, Power, Settings } from "lucide-react";
+import { Apple, BatteryMedium, ChevronRight, Coffee, Copy, Ellipsis, Laptop, Monitor, Power, Settings } from "lucide-react";
 import { useLanguage } from "../i18n";
 
 const QUICK = [0, 30, 60, 120, 240];
+const LIMITS = [50, 60, 70, 80, 90, 100];
+const LEVEL = 80;
 
 const COPY = {
   en: {
@@ -32,6 +34,15 @@ const COPY = {
     headlessBattery: "Inactive on battery",
     headlessExternal: "Lid closed · external display",
     virtualDisplay: "Virtual display",
+    limitOn: "Limit on",
+    limitOff: "Limit off",
+    holding: "Holding at 80%",
+    chargingTo: "Charging to",
+    batteryUntil: "On battery until",
+    onBattery: "On battery",
+    health: "Health",
+    cycles: "Cycles",
+    temp: "Temp",
     remote: "Remote Access",
     sharing: "Sharing",
     screenSharing: "Screen Sharing",
@@ -67,6 +78,15 @@ const COPY = {
     headlessBattery: "Im Akkubetrieb inaktiv",
     headlessExternal: "Deckel zu · externer Monitor",
     virtualDisplay: "Virtuelles Display",
+    limitOn: "Limit an",
+    limitOff: "Limit aus",
+    holding: "Bleibt bei 80 %",
+    chargingTo: "Lädt bis",
+    batteryUntil: "Akkubetrieb bis",
+    onBattery: "Im Akkubetrieb",
+    health: "Zustand",
+    cycles: "Zyklen",
+    temp: "Temp.",
     remote: "Fernzugriff",
     sharing: "Freigaben",
     screenSharing: "Bildschirmfreigabe",
@@ -135,6 +155,8 @@ export function VigilShowcase() {
   const [lid, setLid] = useState<"open" | "closed">("open");
   const [monitor, setMonitor] = useState<"attached" | "none">("attached");
   const [power, setPower] = useState<"adapter" | "battery">("adapter");
+  const [limitOn, setLimitOn] = useState(true);
+  const [limit, setLimit] = useState(80);
 
   // Start the countdown on the client only, so the prerendered HTML stays deterministic.
   useEffect(() => {
@@ -177,6 +199,15 @@ export function VigilShowcase() {
         : lidClosed
           ? t.headlessExternal
           : t.headlessReady;
+
+  const target = limitOn ? limit : 100;
+  const percent = (n: number) => (lang === "de" ? `${n} %` : `${n}%`);
+  const batteryStatus =
+    power === "battery"
+      ? t.onBattery
+      : target === LEVEL
+        ? t.holding
+        : `${target > LEVEL ? t.chargingTo : t.batteryUntil} ${percent(target)}`;
 
   return (
     <div className="vigil-preview" role="group" aria-label={t.aria}>
@@ -292,6 +323,57 @@ export function VigilShowcase() {
                   <span className="vg-tile-sub">{headlessSubtitle}</span>
                 </span>
               </button>
+            </div>
+
+            <div className="vg-card vg-battery">
+              <div className="vg-battery-top">
+                <span className={`vg-glyph ${limitOn ? "on" : ""}`}>
+                  <BatteryMedium size={15} strokeWidth={2.2} />
+                </span>
+                <span className="vg-tile-text">
+                  <span className="vg-tile-title">
+                    {t.battery} · {percent(LEVEL)}
+                  </span>
+                  <span className="vg-tile-sub">{batteryStatus}</span>
+                </span>
+                <button
+                  type="button"
+                  className={`vg-limit ${limitOn ? "active" : ""}`}
+                  aria-pressed={limitOn}
+                  onClick={() => setLimitOn((on) => !on)}
+                >
+                  {limitOn ? t.limitOn : t.limitOff}
+                </button>
+              </div>
+              {limitOn && (
+                <div className="vg-chips">
+                  {LIMITS.map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      className={limit === l ? "active" : ""}
+                      aria-pressed={limit === l}
+                      onClick={() => setLimit(l)}
+                    >
+                      {l}%
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="vg-facts">
+                <span>
+                  <b>{percent(100)}</b>
+                  {t.health}
+                </span>
+                <span>
+                  <b>42</b>
+                  {t.cycles}
+                </span>
+                <span>
+                  <b>29 °C</b>
+                  {t.temp}
+                </span>
+              </div>
             </div>
 
             <div className="vg-card vg-remote">

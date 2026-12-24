@@ -262,6 +262,55 @@
 .vigil-preview .vg-tile-title { font-weight: 600; white-space: nowrap; }
 .vigil-preview .vg-tile-sub { color: var(--vg-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+.vigil-preview .vg-battery-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vigil-preview .vg-battery .vg-tile-text {
+  flex: 1;
+}
+.vigil-preview .vg-battery .vg-glyph.on {
+  background: var(--vg-green);
+}
+.vigil-preview .vg-battery .vg-chips {
+  margin-top: 10px;
+}
+.vigil-preview .vg-limit {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vg-fill-strong);
+  color: var(--vg-ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.vigil-preview .vg-limit.active {
+  background: var(--vg-accent);
+  color: #fff;
+}
+.vigil-preview .vg-facts {
+  display: flex;
+  margin-top: 10px;
+}
+.vigil-preview .vg-facts span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  color: var(--vg-muted);
+}
+.vigil-preview .vg-facts b {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--vg-ink);
+}
+
 .vigil-preview .vg-remote { display: flex; flex-direction: column; gap: 8px; }
 .vigil-preview .vg-remote-head { display: flex; justify-content: space-between; color: var(--vg-muted); font-weight: 600; }
 .vigil-preview .vg-link { color: var(--vg-accent); display: inline-flex; align-items: center; gap: 2px; font-size: 11px; }

@@ -8,7 +8,7 @@ const COPY = {
     eyebrow: "Architecture & Privacy",
     heading: "Native, small, and honest.",
     headingMuted: "Nothing leaves your Mac.",
-    lead: "Vigil is written in Swift and SwiftUI, and only uses macOS's own power, display and sleep controls. It has no background services, no accounts and no analytics, and it undoes every change it makes.",
+    lead: "Vigil is written in Swift and SwiftUI, and only uses macOS's own power, charging, display and sleep controls. It has no background services, no accounts and no analytics, and it restores the settings it changes.",
     trustNote: "MIT Open Source · Native Swift & SwiftUI",
     points: [
       {
@@ -18,6 +18,10 @@ const COPY = {
       {
         label: "A narrowly scoped root helper",
         detail: "Headless mode changes pmset disablesleep with your administrator approval. The optional sudoers rule permits only pmset -a disablesleep 0 or 1, it's checked with visudo before it's installed, and you can remove it with one click.",
+      },
+      {
+        label: "An optional battery helper",
+        detail: "Limits below 80%, discharging and heat protection use a small root helper. A second sudoers rule lets your account run only its limit, discharge and adapter-on commands. If Vigil quits or crashes, the helper restores adapter power by itself.",
       },
       {
         label: "Virtual display from CoreGraphics",
@@ -34,7 +38,7 @@ const COPY = {
     eyebrow: "Architektur & Datenschutz",
     heading: "Nativ, schlank und ehrlich.",
     headingMuted: "Nichts verlässt deinen Mac.",
-    lead: "Vigil ist in Swift und SwiftUI geschrieben und nutzt nur die eigenen Strom-, Display- und Ruhezustand-Funktionen von macOS. Es gibt keine Hintergrunddienste, keine Konten und kein Tracking, und jede Änderung wird wieder rückgängig gemacht.",
+    lead: "Vigil ist in Swift und SwiftUI geschrieben und nutzt nur die eigenen Strom-, Lade-, Display- und Ruhezustand-Funktionen von macOS. Es gibt keine Hintergrunddienste, keine Konten und kein Tracking, und Vigil stellt geänderte Einstellungen wieder her.",
     trustNote: "MIT Open Source · Natives Swift & SwiftUI",
     points: [
       {
@@ -44,6 +48,10 @@ const COPY = {
       {
         label: "Eng begrenzter Root-Helfer",
         detail: "Der Headless-Modus ändert pmset disablesleep mit deiner Administrator-Freigabe. Die optionale sudoers-Regel erlaubt nur pmset -a disablesleep 0 oder 1, wird vor der Installation mit visudo geprüft und lässt sich mit einem Klick entfernen.",
+      },
+      {
+        label: "Optionaler Akku-Helfer",
+        detail: "Limits unter 80 %, das Entladen und der Hitzeschutz nutzen einen kleinen Root-Helfer. Eine zweite sudoers-Regel erlaubt deinem Konto nur dessen Befehle limit, discharge und adapter-on. Wird Vigil beendet oder stürzt ab, stellt der Helfer die Stromzufuhr selbst wieder her.",
       },
       {
         label: "Virtuelles Display aus CoreGraphics",
